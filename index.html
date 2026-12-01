@@ -9,6 +9,7 @@
   <style>
     :root {
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     html {
@@ -43,9 +44,13 @@
       transition: transform 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
     }
 
+    /* ================= SIDEBAR ESTILIZADO Y ANIMADO ================= */
     .sidebar-bg {
-      background: linear-gradient(180deg, #4A2E7A 0%, #341D5C 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(236, 0, 140, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 95%, rgba(16, 185, 129, 0.1) 0%, transparent 42%),
+        linear-gradient(180deg, #4E3182 0%, #3A2066 52%, #2B164E 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
       color: #F8FAFC;
     }
     .sidebar-bg .text-slate-900 { color: #FFFFFF !important; }
@@ -54,16 +59,39 @@
     .sidebar-bg .text-slate-400 { color: #CBD5E1 !important; }
     .sidebar-bg .border-slate-200 { border-color: rgba(255, 255, 255, 0.15) !important; }
 
+    .brand-badge {
+      background: linear-gradient(135deg, #EC008C 0%, #9333EA 55%, #4F46E5 100%);
+      box-shadow: 0 6px 18px rgba(236, 0, 140, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+    }
+    .brand-trigger:hover .brand-badge {
+      transform: translateY(-1px) scale(1.04) rotate(-1.5deg);
+      box-shadow: 0 10px 24px rgba(236, 0, 140, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
     .nav-btn,
     .sub-btn {
-      transition: transform 0.18s var(--ease-smooth), background-color 0.18s var(--ease-smooth), color 0.18s var(--ease-smooth);
+      position: relative;
+      transition: transform 0.2s var(--ease-snappy), background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
 
     .sidebar-bg .nav-btn:hover,
     .sidebar-bg .sub-btn:hover {
-      background-color: rgba(255, 255, 255, 0.1) !important;
+      background-color: rgba(255, 255, 255, 0.09) !important;
       color: #FFFFFF !important;
-      transform: translateX(3px);
+      transform: translateX(4px);
+    }
+
+    .sidebar-bg .nav-btn:active,
+    .sidebar-bg .sub-btn:active {
+      transform: translateX(2px) scale(0.985);
+    }
+
+    .sub-btn .sub-dash {
+      transition: transform 0.2s var(--ease-snappy), color 0.2s var(--ease-smooth);
+    }
+    .sub-btn:hover .sub-dash {
+      transform: translateX(2px) scale(1.25);
     }
 
     .sidebar-bg .bg-slate-100 {
@@ -72,12 +100,43 @@
     }
 
     .nav-item-active {
-      background: linear-gradient(90deg, rgba(236, 0, 140, 0.35) 0%, rgba(124, 58, 237, 0.28) 100%);
-      border-left: 3px solid #EC008C;
+      background: linear-gradient(90deg, rgba(236, 0, 140, 0.42) 0%, rgba(139, 92, 246, 0.28) 75%, rgba(255, 255, 255, 0.04) 100%) !important;
+      border-left: 3px solid #FF2AA4;
       color: #FFFFFF !important;
-      box-shadow: inset 0 0 0 1px rgba(236, 0, 140, 0.25);
+      box-shadow: 0 4px 14px rgba(15, 7, 34, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .nav-item-active .sub-dash {
+      color: #FF7AC8 !important;
+      transform: scale(1.25);
     }
 
+    /* Acordeón suave con grid-template-rows */
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.28s var(--ease-smooth), opacity 0.22s var(--ease-smooth);
+    }
+    .accordion-collapse.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.26s var(--ease-smooth);
+    }
+    .accordion-chevron.is-rotated {
+      transform: rotate(-90deg);
+    }
+
+    .sidebar-footer-glass {
+      background: linear-gradient(180deg, rgba(18, 8, 36, 0.28) 0%, rgba(12, 5, 26, 0.52) 100%);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ================= HEADER & CONTENIDO ================= */
     .sky-green-header {
       background-color: #007A38;
       border-bottom: 1px solid #00632D;
@@ -114,7 +173,6 @@
       transform: translateY(-2px);
     }
 
-    /* Equivalente CSS a whileHover={{ y: -5 }} */
     .quick-card {
       transition: transform 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
     }
@@ -130,6 +188,13 @@
       transition: transform 0.2s var(--ease-smooth);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F4F6F9; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
@@ -139,100 +204,109 @@
 
   <input type="file" id="globalFileInput" class="hidden" onchange="handleFileUpload(event.target.files[0])" />
 
-  <aside class="sidebar-bg w-full lg:w-72 shrink-0 lg:h-screen lg:sticky lg:top-0 flex flex-col justify-between shadow-sm z-30">
+  <aside class="sidebar-bg w-full lg:w-72 shrink-0 lg:h-screen lg:sticky lg:top-0 flex flex-col justify-between shadow-lg z-30">
     <div class="flex flex-col lg:h-full lg:overflow-hidden">
-      <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
-        <button type="button" onclick="selectFocusedView('home')" class="flex items-center gap-3 text-left min-w-0 flex-1 hover:opacity-95 transition cursor-pointer">
-          <div class="w-10 h-9 sm:w-11 sm:h-10 rounded-lg bg-gradient-to-br from-[#EC008C] to-[#7C3AED] flex items-center justify-center font-bold text-white text-xs tracking-wider shadow-sm shrink-0">
+      <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2 border-b border-white/10 shrink-0 bg-white/[0.02]">
+        <button type="button" onclick="selectFocusedView('home')" class="brand-trigger flex items-center gap-3 text-left min-w-0 flex-1 hover:opacity-95 transition cursor-pointer">
+          <div class="brand-badge w-10 h-9 sm:w-11 sm:h-10 rounded-xl flex items-center justify-center font-bold text-white text-xs tracking-wider shrink-0">
             UCMM
           </div>
           <div class="min-w-0">
             <div class="font-bold text-white text-xs leading-snug truncate sm:whitespace-normal">Unidad Central de Monitoreo de Mantenimiento</div>
-            <div class="text-[10px] text-slate-300 uppercase tracking-widest truncate mt-0.5">(UCMM) · Menú Principal</div>
+            <div class="text-[10px] text-purple-200/85 uppercase tracking-widest truncate mt-0.5">(UCMM) · Menú Principal</div>
           </div>
         </button>
 
-        <button type="button" onclick="toggleMobileNav()" aria-label="Mostrar u ocultar menú" class="lg:hidden px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Mostrar u ocultar menú" class="lg:hidden px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
           <i id="mobileMenuIcon" data-lucide="menu" class="w-4 h-4"></i>
           <span class="text-[11px]">Menú</span>
         </button>
       </div>
 
       <div id="sidebarCollapsibleBody" class="hidden lg:flex lg:flex-col lg:flex-1 lg:overflow-hidden">
-        <nav class="py-3 px-2 space-y-1 lg:overflow-y-auto flex-1">
-          <button type="button" data-nav="home" onclick="selectFocusedView('home')" class="nav-btn nav-item-active w-full flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-xs font-semibold text-slate-200 text-left transition cursor-pointer">
+        <nav class="py-3 px-2.5 space-y-1 lg:overflow-y-auto flex-1">
+          <button type="button" data-nav="home" onclick="selectFocusedView('home')" class="nav-btn nav-item-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 text-left cursor-pointer">
             <i data-lucide="layout-grid" class="w-4 h-4 text-pink-400 shrink-0"></i>
             <span class="truncate">Menú Principal</span>
           </button>
 
-          <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div class="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-purple-200/70">
             Módulos Operacionales
           </div>
 
-          <div class="pt-1">
-            <button type="button" onclick="toggleAccordion('groupMantNocturno', 'chevronMantNocturno')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-r-lg text-xs font-semibold text-slate-200 text-left transition cursor-pointer">
+          <!-- Desplegable: Mantenimiento nocturno -->
+          <div class="pt-0.5">
+            <button type="button" onclick="toggleAccordion('groupMantNocturno', 'chevronMantNocturno')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 text-left cursor-pointer">
               <span class="flex items-center gap-3 min-w-0">
                 <i data-lucide="moon" class="w-4 h-4 text-indigo-300 shrink-0"></i>
                 <span class="truncate">Mantenimiento nocturno</span>
               </span>
-              <i id="chevronMantNocturno" data-lucide="chevron-down" class="w-4 h-4 text-slate-300 transition-transform shrink-0"></i>
+              <i id="chevronMantNocturno" data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-purple-200/80 shrink-0"></i>
             </button>
-            <div id="groupMantNocturno" class="pl-7 pr-2 py-1 space-y-1">
-              <button type="button" data-nav="mn_programacion" onclick="selectFocusedView('mn_programacion')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-pink-400 font-bold">-</span>
-                <span class="truncate">Programación</span>
-              </button>
-              <button type="button" data-nav="mn_turno" onclick="selectFocusedView('mn_turno')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-pink-400 font-bold">-</span>
-                <span class="truncate">Turno</span>
-              </button>
-              <button type="button" data-nav="mn_distribucion" onclick="selectFocusedView('mn_distribucion')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-pink-400 font-bold">-</span>
-                <span class="truncate">Distribución</span>
-              </button>
-              <button type="button" data-nav="mn_plantilla_turno" onclick="selectFocusedView('mn_plantilla_turno')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-pink-400 font-bold">-</span>
-                <span class="truncate">Plantilla turno</span>
-              </button>
+            <div id="groupMantNocturno" class="accordion-collapse">
+              <div class="accordion-inner pl-6 pr-1.5 py-1 space-y-1">
+                <button type="button" data-nav="mn_programacion" onclick="selectFocusedView('mn_programacion')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-pink-400 font-bold">-</span>
+                  <span class="truncate">Programación</span>
+                </button>
+                <button type="button" data-nav="mn_turno" onclick="selectFocusedView('mn_turno')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-pink-400 font-bold">-</span>
+                  <span class="truncate">Turno</span>
+                </button>
+                <button type="button" data-nav="mn_distribucion" onclick="selectFocusedView('mn_distribucion')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-pink-400 font-bold">-</span>
+                  <span class="truncate">Distribución</span>
+                </button>
+                <button type="button" data-nav="mn_plantilla_turno" onclick="selectFocusedView('mn_plantilla_turno')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-pink-400 font-bold">-</span>
+                  <span class="truncate">Plantilla turno</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="pt-1">
-            <button type="button" onclick="toggleAccordion('groupTalleres', 'chevronTalleres')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-r-lg text-xs font-semibold text-slate-200 text-left transition cursor-pointer">
+          <!-- Desplegable: Talleres -->
+          <div class="pt-0.5">
+            <button type="button" onclick="toggleAccordion('groupTalleres', 'chevronTalleres')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 text-left cursor-pointer">
               <span class="flex items-center gap-3 min-w-0">
                 <i data-lucide="wrench" class="w-4 h-4 text-emerald-300 shrink-0"></i>
                 <span class="truncate">Talleres</span>
               </span>
-              <i id="chevronTalleres" data-lucide="chevron-down" class="w-4 h-4 text-slate-300 transition-transform shrink-0"></i>
+              <i id="chevronTalleres" data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-purple-200/80 shrink-0"></i>
             </button>
-            <div id="groupTalleres" class="pl-7 pr-2 py-1 space-y-1">
-              <button type="button" data-nav="taller_aog" onclick="selectFocusedView('taller_aog')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-emerald-400 font-bold">-</span>
-                <span class="truncate">AOG</span>
-              </button>
-              <button type="button" data-nav="taller_tru" onclick="selectFocusedView('taller_tru')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-emerald-400 font-bold">-</span>
-                <span class="truncate">TRU</span>
-              </button>
-              <button type="button" data-nav="taller_eng" onclick="selectFocusedView('taller_eng')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left transition cursor-pointer">
-                <span class="text-emerald-400 font-bold">-</span>
-                <span class="truncate">ENG</span>
-              </button>
+            <div id="groupTalleres" class="accordion-collapse">
+              <div class="accordion-inner pl-6 pr-1.5 py-1 space-y-1">
+                <button type="button" data-nav="taller_aog" onclick="selectFocusedView('taller_aog')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-emerald-400 font-bold">-</span>
+                  <span class="truncate">AOG</span>
+                </button>
+                <button type="button" data-nav="taller_tru" onclick="selectFocusedView('taller_tru')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-emerald-400 font-bold">-</span>
+                  <span class="truncate">TRU</span>
+                </button>
+                <button type="button" data-nav="taller_eng" onclick="selectFocusedView('taller_eng')" class="sub-btn nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 text-left cursor-pointer">
+                  <span class="sub-dash text-emerald-400 font-bold">-</span>
+                  <span class="truncate">ENG</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <button type="button" data-nav="upload" onclick="selectFocusedView('upload')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-xs font-medium text-slate-600 text-left transition mt-2 cursor-pointer">
+          <button type="button" data-nav="upload" onclick="selectFocusedView('upload')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 text-left mt-2 cursor-pointer">
             <i data-lucide="upload-cloud" class="w-4 h-4 text-sky-300 shrink-0"></i>
             <span class="truncate">Cargas y subidas</span>
           </button>
         </nav>
 
-        <div class="p-3.5 border-t border-white/10 space-y-1.5 bg-black/20 shrink-0 text-[11px]">
-          <div class="flex items-center gap-1.5 font-bold text-amber-300 uppercase tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <div class="sidebar-footer-glass p-3.5 border-t border-white/10 space-y-1.5 shrink-0 text-[11px]">
+          <div class="flex items-center gap-2 font-bold text-amber-300 uppercase tracking-wider">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+            </span>
             <span>WIP (WORK IN PROCESS)</span>
           </div>
-          <div class="text-slate-300">Carpeta: <span class="text-white font-semibold font-mono">/NEXO</span></div>
+          <div class="text-slate-300">Carpeta: <span class="text-white font-semibold font-mono bg-white/10 px-1.5 py-0.5 rounded">/NEXO</span></div>
           <div class="text-slate-400">Auto-refresh: <span class="text-emerald-300 font-semibold">Cada 4 horas</span></div>
         </div>
       </div>
@@ -262,7 +336,7 @@
           <span id="currentUserEmail" class="text-[10px] text-slate-500 hidden md:inline"></span>
         </button>
 
-        <button type="button" onclick="document.getElementById('globalFileInput').click()" class="btn-magenta px-3 sm:px-4 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold flex items-center gap-1 shadow-sm transition cursor-pointer">
+        <button type="button" onclick="document.getElementById('globalFileInput').click()" class="btn-magenta px-3 sm:px-4 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold flex items-center gap-1 shadow-sm cursor-pointer">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Subir archivo</span>
         </button>
@@ -721,11 +795,25 @@
       setBanner(isManual ? `Documentos actualizados a las ${timeStr}.` : `Ciclo automático de 4h ejecutado a las ${timeStr}.`, "info");
     }
 
-    function toggleAccordion(contentId, chevronId) {
+    function toggleAccordion(contentId, chevronId, forceOpen = null) {
       const content = document.getElementById(contentId);
       const chevron = document.getElementById(chevronId);
-      if (content) content.classList.toggle("hidden");
-      if (chevron) chevron.classList.toggle("rotate-180");
+      if (!content) return;
+
+      const shouldCollapse = forceOpen !== null
+        ? !forceOpen
+        : !content.classList.contains("is-collapsed");
+
+      content.classList.toggle("is-collapsed", shouldCollapse);
+      if (chevron) chevron.classList.toggle("is-rotated", shouldCollapse);
+    }
+
+    function ensureParentGroupOpen(key) {
+      if (["mn_programacion", "mn_turno", "mn_distribucion", "mn_plantilla_turno"].includes(key)) {
+        toggleAccordion("groupMantNocturno", "chevronMantNocturno", true);
+      } else if (["taller_aog", "taller_tru", "taller_eng"].includes(key)) {
+        toggleAccordion("groupTalleres", "chevronTalleres", true);
+      }
     }
 
     function selectFocusedView(key) {
@@ -740,6 +828,7 @@
       }
 
       currentCategory = key;
+      ensureParentGroupOpen(key);
       if (isMobileScreen()) setMobileNavOpen(false);
 
       document.querySelectorAll(".nav-btn").forEach(b => {
